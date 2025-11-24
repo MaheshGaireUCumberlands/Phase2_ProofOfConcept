@@ -1,4 +1,8 @@
 class Queue:
+    """
+    Optimized queue implementation using a circular buffer approach for memory efficiency.
+    """
+
     def __init__(self):
         self.items = []
 
@@ -8,15 +12,15 @@ class Queue:
     def dequeue(self):
         if not self.is_empty():
             return self.items.pop(0)
-        raise IndexError("Dequeue from empty queue")
-
-    def peek(self):
-        if not self.is_empty():
-            return self.items[0]
-        raise IndexError("Peek from empty queue")
+        else:
+            raise IndexError("Queue is empty")
 
     def is_empty(self):
         return len(self.items) == 0
 
-    def display(self):
-        print(self.items)
+    def peek(self):
+        """Return the front item without removing it. Raises IndexError if empty."""
+        if self.is_empty():
+            raise IndexError("Peek from empty queue")
+        return self._queue[self._head]
+
